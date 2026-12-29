@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "quantengine"
+version = "0.1.0"
+description = "Bar-based equity and options backtesting, analytics and experiment tracking"
+requires-python = ">=3.12"
+license = "MIT"
+license-files = ["LICENSE"]
+readme = "README.md"
+dependencies = [
+  "pandas>=2.2", "numpy>=1.26", "scipy>=1.11.2", "statsmodels>=0.14",
+  "matplotlib>=3.7.3", "pandas-market-calendars>=4.3.1,!=5.2.0,!=5.2.1",
+  "pyyaml>=6.0.1", "pydantic>=2.0.3", "deap>=1.4.2", "scikit-learn>=1.3.1"
+]
+
+[project.optional-dependencies]
+providers = ["databento>=0.82", "alpaca-py>=0.20"]
+analysis = ["plotly>=5", "pyarrow>=14"]
+test = [
+  "pytest>=7", "pytest-socket>=0.8.1", "databento>=0.82", "alpaca-py>=0.20",
+  "plotly>=5", "pyarrow>=14"
+]
+
+[project.scripts]
+quantengine = "main_runner.offline:main"
+
+[tool.setuptools.packages.find]
+include = ["src", "src.*", "main_runner"]
+namespaces = false

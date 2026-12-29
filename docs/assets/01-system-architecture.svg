@@ -1,0 +1,166 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" width="1200" height="720" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563EB"/>
+    </marker>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0D9488"/>
+    </marker>
+    <filter id="shadow" x="-2%" y="-4%" width="104%" height="110%">
+      <feDropShadow dx="0" dy="1.5" stdDeviation="2" flood-color="#0F172A" flood-opacity="0.06"/>
+    </filter>
+  </defs>
+
+  <!-- Canvas Background -->
+  <rect width="1200" height="720" fill="#FFFFFF"/>
+
+  <!-- Header -->
+  <text x="600" y="34" text-anchor="middle" font-size="20" font-weight="700" fill="#0F172A">QuantEngine — High-Level System Architecture &amp; Extension Seams</text>
+  <text x="600" y="56" text-anchor="middle" font-size="12.5" fill="#475569">Layered Ports &amp; Adapters design decoupling ingestion, strategy logic, shared execution rules, simulation, and risk analytics</text>
+
+  <!-- Tier 1: Config & Validation -->
+  <rect x="30" y="76" width="1140" height="78" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
+  <text x="48" y="96" font-size="11" font-weight="700" fill="#475569" letter-spacing="0.6">1. CONFIGURATION &amp; BOOT-TIME VALIDATION</text>
+
+  <rect x="190" y="102" width="280" height="40" rx="7" fill="#FFFFFF" stroke="#64748B" stroke-width="1.3" filter="url(#shadow)"/>
+  <text x="330" y="120" text-anchor="middle" font-size="12" font-weight="600" fill="#0F172A">Isolated YAML Configs</text>
+  <text x="330" y="135" text-anchor="middle" font-size="10.5" fill="#475569">One file per run</text>
+
+  <line x1="470" y1="122" x2="548" y2="122" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <rect x="550" y="102" width="380" height="40" rx="7" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.4" filter="url(#shadow)"/>
+  <text x="740" y="120" text-anchor="middle" font-size="12" font-weight="600" fill="#1E3A8A">ConfigSchema (Pydantic v2)</text>
+  <text x="740" y="135" text-anchor="middle" font-size="10.5" fill="#1D4ED8">extra="forbid" (core) · bounds · startup validation</text>
+
+  <!-- Tier 2: Data Ingestion & Runner -->
+  <rect x="30" y="172" width="1140" height="106" rx="10" fill="#F0F9FF" stroke="#BAE6FD" stroke-width="1.2"/>
+  <text x="48" y="192" font-size="11" font-weight="700" fill="#0369A1" letter-spacing="0.6">2. INGESTION &amp; RUNNER ORCHESTRATION</text>
+
+  <rect x="52" y="204" width="230" height="58" rx="7" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.3" filter="url(#shadow)"/>
+  <text x="167" y="224" text-anchor="middle" font-size="12" font-weight="600" fill="#0F172A">Equity Market Adapters</text>
+  <text x="167" y="240" text-anchor="middle" font-size="10.5" fill="#475569">Vendor / CSV sources</text>
+  <text x="167" y="254" text-anchor="middle" font-size="10" fill="#64748B">Normalized TZ-aware OHLCV</text>
+
+  <line x1="282" y1="233" x2="328" y2="233" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <rect x="330" y="204" width="190" height="58" rx="7" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.3" filter="url(#shadow)"/>
+  <text x="425" y="224" text-anchor="middle" font-size="12" font-weight="600" fill="#0F172A">1m → 5m Aggregator</text>
+  <text x="425" y="240" text-anchor="middle" font-size="10.5" fill="#475569">Pure OHLCV resampler</text>
+  <text x="425" y="254" text-anchor="middle" font-size="10" fill="#64748B">RTH filter · empty-bucket drop</text>
+
+  <line x1="520" y1="233" x2="566" y2="233" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <rect x="568" y="204" width="250" height="58" rx="7" fill="#E0F2FE" stroke="#0369A1" stroke-width="1.5" filter="url(#shadow)"/>
+  <text x="693" y="224" text-anchor="middle" font-size="12" font-weight="700" fill="#0C4A6E">DataProviderProtocol</text>
+  <text x="693" y="240" text-anchor="middle" font-size="10.5" fill="#0369A1">@runtime_checkable Protocol</text>
+  <text x="693" y="254" text-anchor="middle" font-size="10" fill="#075985">create_provider() dict factory</text>
+
+  <line x1="818" y1="233" x2="864" y2="233" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <rect x="866" y="204" width="280" height="58" rx="7" fill="#DCFCE7" stroke="#15803D" stroke-width="1.4" filter="url(#shadow)"/>
+  <text x="1006" y="224" text-anchor="middle" font-size="12" font-weight="700" fill="#14532D">BaseBacktestRunner</text>
+  <text x="1006" y="240" text-anchor="middle" font-size="10.5" fill="#166534">Shared provider CLI</text>
+  <text x="1006" y="254" text-anchor="middle" font-size="10" fill="#15803D">Dates · overrides · catalog runs</text>
+
+  <!-- Vertical arrow Config -> Runner & Engine -->
+  <path d="M 740 142 L 740 158 L 1006 158 L 1006 202" fill="none" stroke="#2563EB" stroke-width="1.2" stroke-dasharray="5,3" marker-end="url(#arrow-blue)"/>
+
+  <!-- Tier 3: Signal Generation -->
+  <rect x="30" y="296" width="1140" height="90" rx="10" fill="#FFFBEB" stroke="#FDE68A" stroke-width="1.2"/>
+  <text x="48" y="316" font-size="11" font-weight="700" fill="#B45309" letter-spacing="0.6">3. PLUGGABLE SIGNAL PIPELINE</text>
+
+  <rect x="52" y="326" width="290" height="48" rx="7" fill="#FFFFFF" stroke="#D97706" stroke-width="1.3" filter="url(#shadow)"/>
+  <text x="197" y="347" text-anchor="middle" font-size="12" font-weight="600" fill="#0F172A">Vectorized Indicator Modules</text>
+  <text x="197" y="363" text-anchor="middle" font-size="10.5" fill="#475569">Shared base primitives · pre-computed Series</text>
+
+  <line x1="342" y1="350" x2="404" y2="350" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <rect x="406" y="326" width="320" height="48" rx="7" fill="#FEF3C7" stroke="#D97706" stroke-width="1.5" filter="url(#shadow)"/>
+  <text x="566" y="347" text-anchor="middle" font-size="12" font-weight="700" fill="#78350F">SignalStrategy (ABC)</text>
+  <text x="566" y="363" text-anchor="middle" font-size="10.5" fill="#92400E">compute_indicators() · generate_signals() → {-1, 0, +1}</text>
+
+  <line x1="726" y1="350" x2="790" y2="350" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <rect x="792" y="326" width="354" height="48" rx="7" fill="#FFFFFF" stroke="#D97706" stroke-width="1.3" stroke-dasharray="6,3" filter="url(#shadow)"/>
+  <text x="969" y="347" text-anchor="middle" font-size="12" font-weight="600" fill="#78350F">Injected Strategy Implementation</text>
+  <text x="969" y="363" text-anchor="middle" font-size="10.5" fill="#92400E">Private rules omitted · toy SMA cross used for synthetic demo</text>
+
+  <!-- Vertical arrow Runner -> Signal -->
+  <path d="M 1006 262 L 1006 284 L 566 284 L 566 324" fill="none" stroke="#475569" stroke-width="1.4" marker-end="url(#arrow)"/>
+
+  <!-- Tier 4: Shared Execution Core + Backtest + Options -->
+  <rect x="30" y="404" width="1140" height="170" rx="10" fill="#FEF2F2" stroke="#FECACA" stroke-width="1.2"/>
+  <text x="48" y="424" font-size="11" font-weight="700" fill="#991B1B" letter-spacing="0.6">4. TRADE RULES, SIMULATION ENGINE &amp; OPTIONS SUBSYSTEM</text>
+
+  <!-- BacktestEngine -->
+  <rect x="52" y="438" width="275" height="118" rx="8" fill="#FFFFFF" stroke="#DC2626" stroke-width="1.5" filter="url(#shadow)"/>
+  <text x="189" y="460" text-anchor="middle" font-size="12.5" font-weight="700" fill="#7F1D1D">BacktestEngine</text>
+  <text x="189" y="478" text-anchor="middle" font-size="10.5" fill="#334155">Pre-extracted NumPy hot loop</text>
+  <text x="189" y="494" text-anchor="middle" font-size="10.5" fill="#334155">pending_entry → next-bar open</text>
+  <text x="189" y="510" text-anchor="middle" font-size="10.2" fill="#334155">min_hold · stop_ratcheted_at · 1m scan</text>
+  <text x="189" y="526" text-anchor="middle" font-size="10.5" fill="#334155">Bounded per-day option cache</text>
+  <text x="189" y="544" text-anchor="middle" font-size="9.8" fill="#64748B">Skips missing / stale (&gt;N min) bars</text>
+
+  <!-- Shared trade_logic -->
+  <rect x="364" y="438" width="250" height="72" rx="8" fill="#FEE2E2" stroke="#DC2626" stroke-width="1.6" filter="url(#shadow)"/>
+  <text x="489" y="460" text-anchor="middle" font-size="12.5" font-weight="700" fill="#7F1D1D">trade_logic.py</text>
+  <text x="489" y="477" text-anchor="middle" font-size="10.5" fill="#7F1D1D">BarContext · ExitConfig · ExitResult</text>
+  <text x="489" y="494" text-anchor="middle" font-size="10.5" fill="#991B1B">build_entry() · check_exit()</text>
+
+  <!-- Policy hooks note -->
+  <rect x="364" y="520" width="250" height="36" rx="6" fill="#FFFFFF" stroke="#475569" stroke-width="1.1" stroke-dasharray="4,3"/>
+  <text x="489" y="542" text-anchor="middle" font-size="9.6" font-weight="600" fill="#334155">Optional exit_rule / intrabar_rule hooks</text>
+
+  <!-- Portfolio -->
+  <rect x="650" y="438" width="240" height="118" rx="8" fill="#FFFFFF" stroke="#DC2626" stroke-width="1.4" filter="url(#shadow)"/>
+  <text x="770" y="460" text-anchor="middle" font-size="12.5" font-weight="700" fill="#7F1D1D">Portfolio &amp; Cost Model</text>
+  <text x="770" y="478" text-anchor="middle" font-size="10.5" fill="#334155">Cash-secured equities (no margin)</text>
+  <text x="770" y="494" text-anchor="middle" font-size="10.5" fill="#334155">Long options (100× multiplier)</text>
+  <text x="770" y="510" text-anchor="middle" font-size="10.5" fill="#334155">Per-contract comm + min floor</text>
+  <text x="770" y="526" text-anchor="middle" font-size="10.5" fill="#334155">Equity % vs. option flat slippage</text>
+  <text x="770" y="544" text-anchor="middle" font-size="9.8" fill="#64748B">t=0 baseline · post-close MTM</text>
+
+  <!-- Options Subsystem -->
+  <rect x="926" y="438" width="222" height="118" rx="8" fill="#F3E8FF" stroke="#7E22CE" stroke-width="1.4" filter="url(#shadow)"/>
+  <text x="1037" y="460" text-anchor="middle" font-size="12" font-weight="700" fill="#581C87">Options Subsystem</text>
+  <text x="1037" y="478" text-anchor="middle" font-size="10.3" fill="#6B21A8">OCC symbol · NYSE calendar</text>
+  <text x="1037" y="494" text-anchor="middle" font-size="10.3" fill="#6B21A8">BSM Greeks · bisection IV</text>
+  <text x="1037" y="510" text-anchor="middle" font-size="10.3" fill="#6B21A8">Entry IV pin · staleness guard</text>
+  <text x="1037" y="526" text-anchor="middle" font-size="10.3" fill="#6B21A8">Scale-out TP ladders &amp; ratchets</text>
+  <text x="1037" y="544" text-anchor="middle" font-size="9.8" fill="#7E22CE">Observed bars required (fail-closed)</text>
+
+  <!-- Horizontal arrows Tier 4 -->
+  <line x1="327" y1="474" x2="362" y2="474" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="614" y1="474" x2="648" y2="474" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <path d="M 614 452 L 632 452 L 632 426 L 1037 426 L 1037 436" fill="none" stroke="#7E22CE" stroke-width="1.2" stroke-dasharray="4,3" marker-end="url(#arrow)"/>
+  <line x1="489" y1="510" x2="489" y2="518" stroke="#475569" stroke-width="1.2" stroke-dasharray="3,2"/>
+
+  <!-- Vertical arrow Signal -> Engine -->
+  <path d="M 566 374 L 566 392 L 189 392 L 189 436" fill="none" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- Tier 5: Analytics & Risk Validation -->
+  <rect x="30" y="592" width="1140" height="96" rx="10" fill="#F0FDFA" stroke="#99F6E4" stroke-width="1.2"/>
+  <text x="48" y="612" font-size="11" font-weight="700" fill="#0F766E" letter-spacing="0.6">5. ANALYTICS, MONTE CARLO &amp; STATISTICAL VALIDATION</text>
+
+  <rect x="52" y="622" width="330" height="54" rx="7" fill="#FFFFFF" stroke="#0D9488" stroke-width="1.4" filter="url(#shadow)"/>
+  <text x="217" y="643" text-anchor="middle" font-size="12" font-weight="700" fill="#134E4A">Performance Metrics (metrics.py)</text>
+  <text x="217" y="660" text-anchor="middle" font-size="10.4" fill="#334155">Sharpe · Sortino · MaxDD · PSR · DSR · B&amp;H benchmark</text>
+
+  <rect x="424" y="622" width="360" height="54" rx="7" fill="#CCFBF1" stroke="#0D9488" stroke-width="1.5" filter="url(#shadow)"/>
+  <text x="604" y="643" text-anchor="middle" font-size="12" font-weight="700" fill="#134E4A">Monte Carlo Engine (monte_carlo.py)</text>
+  <text x="604" y="660" text-anchor="middle" font-size="10.4" fill="#115E59">Vectorized bootstrap · ruin floor · sizing DD sweep</text>
+
+  <rect x="826" y="622" width="320" height="54" rx="7" fill="#FFFFFF" stroke="#0D9488" stroke-width="1.3" stroke-dasharray="5,3" filter="url(#shadow)"/>
+  <text x="986" y="643" text-anchor="middle" font-size="12" font-weight="600" fill="#134E4A">Offline ML/Stats Guards (afml/)</text>
+  <text x="986" y="660" text-anchor="middle" font-size="10.4" fill="#334155">Purged CV · embargo · intrabar triple-barrier</text>
+
+  <!-- Arrows Portfolio -> Analytics -->
+  <path d="M 770 556 L 770 582 L 217 582 L 217 620" fill="none" stroke="#0D9488" stroke-width="1.5" marker-end="url(#arrow-teal)"/>
+  <path d="M 770 556 L 770 582 L 604 582 L 604 620" fill="none" stroke="#0D9488" stroke-width="1.5" marker-end="url(#arrow-teal)"/>
+
+  <!-- Footer caption -->
+  <text x="600" y="707" text-anchor="middle" font-size="10" fill="#64748B">Solid borders = wired runtime path · Dashed borders = pluggable/standalone modules</text>
+</svg>

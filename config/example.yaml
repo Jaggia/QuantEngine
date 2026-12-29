@@ -1,0 +1,13 @@
+strategy:
+  trade_mode: equities
+  signal_system: demo
+  initial_capital: 10000
+position:
+  sizing_mode: fixed
+  contracts_per_trade: 1
+exits:
+  profit_target_pct: 17
+  stop_loss_pct: 12
+  opposite_signal: true
+costs:
+  commission_per_contract: 0.05

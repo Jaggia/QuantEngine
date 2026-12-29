@@ -1,0 +1,139 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 540" width="1200" height="540" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#B45309"/>
+    </marker>
+    <filter id="sh" x="-2%" y="-4%" width="104%" height="110%">
+      <feDropShadow dx="0" dy="1.5" stdDeviation="2" flood-color="#0F172A" flood-opacity="0.06"/>
+    </filter>
+  </defs>
+
+  <rect width="1200" height="540" fill="#FFFFFF"/>
+
+  <!-- Header -->
+  <text x="600" y="34" text-anchor="middle" font-size="20" font-weight="700" fill="#0F172A">BacktestEngine.run() — Single-Bar Execution &amp; Accounting Lifecycle</text>
+  <text x="600" y="56" text-anchor="middle" font-size="12.5" fill="#475569">Strict phase ordering keeps entries and intrabar exits causal, prevents same-bar phantom exits, and records cost-adjusted equity on every bar t</text>
+
+  <!-- Timeline Bar -->
+  <rect x="44" y="78" width="1112" height="34" rx="17" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="172" y="100" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1E3A8A">PHASE 0 · Bar t OPEN</text>
+  <text x="470" y="100" text-anchor="middle" font-size="11.5" font-weight="700" fill="#991B1B">PHASE 1 · EXIT EVALUATION</text>
+  <text x="772" y="100" text-anchor="middle" font-size="11.5" font-weight="700" fill="#92400E">PHASE 2 · SIGNAL BUFFER</text>
+  <text x="1032" y="100" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0F766E">PHASE 3 · MARK-TO-MARKET</text>
+
+  <!-- Phase 0 Column -->
+  <rect x="44" y="128" width="256" height="310" rx="10" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.3"/>
+  <rect x="62" y="146" width="220" height="52" rx="7" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.3" filter="url(#sh)"/>
+  <text x="172" y="167" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1E3A8A">Consume pending_entry</text>
+  <text x="172" y="184" text-anchor="middle" font-size="10.2" fill="#475569">Buffered from bar t−1 close</text>
+
+  <line x1="172" y1="198" x2="172" y2="216" stroke="#334155" stroke-width="1.4" marker-end="url(#arr)"/>
+
+  <rect x="62" y="218" width="220" height="62" rx="7" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.3" filter="url(#sh)"/>
+  <text x="172" y="238" text-anchor="middle" font-size="11.3" font-weight="600" fill="#0F172A">Entry Guards</text>
+  <text x="172" y="254" text-anchor="middle" font-size="9.8" fill="#475569">1-bar TTL · dropped if blocked or EOD</text>
+  <text x="172" y="269" text-anchor="middle" font-size="10" fill="#475569">portfolio.can_open() · 0-DTE buffer</text>
+
+  <line x1="172" y1="280" x2="172" y2="298" stroke="#334155" stroke-width="1.4" marker-end="url(#arr)"/>
+
+  <rect x="62" y="300" width="220" height="66" rx="7" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.3" filter="url(#sh)"/>
+  <text x="172" y="320" text-anchor="middle" font-size="11.3" font-weight="600" fill="#0F172A">build_entry() @ open[t]</text>
+  <text x="172" y="336" text-anchor="middle" font-size="10" fill="#475569">Options: observed 1m bar open</text>
+  <text x="172" y="351" text-anchor="middle" font-size="10" fill="#475569">Stamp entry_bar_index = t</text>
+
+  <line x1="172" y1="366" x2="172" y2="384" stroke="#334155" stroke-width="1.4" marker-end="url(#arr)"/>
+
+  <rect x="62" y="386" width="220" height="38" rx="7" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="1.3"/>
+  <text x="172" y="409" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1E3A8A">Deduct cash + entry costs</text>
+
+  <!-- Transition P0 -> P1 -->
+  <line x1="300" y1="283" x2="322" y2="283" stroke="#334155" stroke-width="1.8" marker-end="url(#arr)"/>
+
+  <!-- Phase 1 Column -->
+  <rect x="324" y="128" width="292" height="310" rx="10" fill="#FEF2F2" stroke="#FCA5A5" stroke-width="1.3"/>
+
+  <rect x="342" y="146" width="256" height="48" rx="7" fill="#FEE2E2" stroke="#DC2626" stroke-width="1.4" filter="url(#sh)"/>
+  <text x="470" y="166" text-anchor="middle" font-size="11.4" font-weight="700" fill="#7F1D1D">Min-Hold &amp; Ratchet Guards</text>
+  <text x="470" y="182" text-anchor="middle" font-size="10" fill="#991B1B">Enforce min_hold_minutes &amp; stop_ratcheted_at</text>
+
+  <line x1="470" y1="194" x2="470" y2="210" stroke="#334155" stroke-width="1.4" marker-end="url(#arr)"/>
+
+  <rect x="342" y="212" width="256" height="72" rx="7" fill="#FFFFFF" stroke="#DC2626" stroke-width="1.3" filter="url(#sh)"/>
+  <text x="470" y="232" text-anchor="middle" font-size="11.3" font-weight="600" fill="#0F172A">1. Priority Stop / Target Check</text>
+  <text x="470" y="248" text-anchor="middle" font-size="10" fill="#475569">Optional 1-min intrabar scan (options)</text>
+  <text x="470" y="263" text-anchor="middle" font-size="10" fill="#475569">Open first · then SL before TP in range</text>
+  <text x="470" y="277" text-anchor="middle" font-size="9.6" fill="#64748B">High-water updated only after stop check</text>
+
+  <line x1="470" y1="284" x2="470" y2="300" stroke="#334155" stroke-width="1.4" marker-end="url(#arr)"/>
+
+  <rect x="342" y="302" width="256" height="66" rx="7" fill="#FFFFFF" stroke="#DC2626" stroke-width="1.3" filter="url(#sh)"/>
+  <text x="470" y="321" text-anchor="middle" font-size="11.3" font-weight="600" fill="#0F172A">2. Fill Latency &amp; Fallback Exits</text>
+  <text x="470" y="337" text-anchor="middle" font-size="10" fill="#475569">Optional next_1min_open + SL overshoot %</text>
+  <text x="470" y="352" text-anchor="middle" font-size="10" fill="#475569">Opposite signal → EOD close → 0-DTE expiry</text>
+
+  <line x1="470" y1="368" x2="470" y2="384" stroke="#334155" stroke-width="1.4" marker-end="url(#arr)"/>
+
+  <rect x="342" y="386" width="256" height="38" rx="7" fill="#FEE2E2" stroke="#B91C1C" stroke-width="1.3"/>
+  <text x="470" y="409" text-anchor="middle" font-size="10.5" font-weight="700" fill="#7F1D1D">Close position · net P&amp;L (entry+exit costs)</text>
+
+  <!-- Transition P1 -> P2 -->
+  <line x1="616" y1="283" x2="638" y2="283" stroke="#334155" stroke-width="1.8" marker-end="url(#arr)"/>
+
+  <!-- Phase 2 Column -->
+  <rect x="640" y="128" width="264" height="310" rx="10" fill="#FFFBEB" stroke="#FCD34D" stroke-width="1.3"/>
+
+  <rect x="658" y="146" width="228" height="62" rx="7" fill="#FFFFFF" stroke="#D97706" stroke-width="1.3" filter="url(#sh)"/>
+  <text x="772" y="167" text-anchor="middle" font-size="11.4" font-weight="700" fill="#78350F">Inspect signal[t] ∈ {-1, 0, +1}</text>
+  <text x="772" y="184" text-anchor="middle" font-size="10" fill="#475569">Pre-computed on closed bar t</text>
+  <text x="772" y="198" text-anchor="middle" font-size="9.8" fill="#64748B">(never fills on current bar t)</text>
+
+  <line x1="772" y1="208" x2="772" y2="226" stroke="#334155" stroke-width="1.4" marker-end="url(#arr)"/>
+
+  <rect x="658" y="228" width="228" height="72" rx="7" fill="#FFFFFF" stroke="#D97706" stroke-width="1.3" filter="url(#sh)"/>
+  <text x="772" y="249" text-anchor="middle" font-size="11.3" font-weight="600" fill="#0F172A">Entry Window &amp; Regime Gate</text>
+  <text x="772" y="266" text-anchor="middle" font-size="10" fill="#475569">Not EOD-closed · not EOD bar</text>
+  <text x="772" y="282" text-anchor="middle" font-size="10" fill="#475569">Within [start, end] · optional vol gate</text>
+
+  <line x1="772" y1="300" x2="772" y2="322" stroke="#334155" stroke-width="1.4" marker-end="url(#arr)"/>
+
+  <rect x="658" y="324" width="228" height="62" rx="7" fill="#FEF3C7" stroke="#B45309" stroke-width="1.4" filter="url(#sh)"/>
+  <text x="772" y="346" text-anchor="middle" font-size="11.3" font-weight="700" fill="#78350F">Store in pending_entry</text>
+  <text x="772" y="362" text-anchor="middle" font-size="10" fill="#92400E">Deferred to Phase 0 of bar t+1</text>
+  <text x="772" y="376" text-anchor="middle" font-size="9.6" fill="#92400E">(dropped if t is final bar)</text>
+
+  <!-- Transition P2 -> P3 -->
+  <line x1="904" y1="283" x2="926" y2="283" stroke="#334155" stroke-width="1.8" marker-end="url(#arr)"/>
+
+  <!-- Phase 3 Column -->
+  <rect x="928" y="128" width="228" height="310" rx="10" fill="#F0FDFA" stroke="#5EEAD4" stroke-width="1.3"/>
+
+  <rect x="946" y="146" width="192" height="72" rx="7" fill="#FFFFFF" stroke="#0D9488" stroke-width="1.3" filter="url(#sh)"/>
+  <text x="1042" y="167" text-anchor="middle" font-size="11.4" font-weight="700" fill="#134E4A">mark_to_market(t)</text>
+  <text x="1042" y="185" text-anchor="middle" font-size="10" fill="#334155">equity = cash + open MTM</text>
+  <text x="1042" y="201" text-anchor="middle" font-size="9.8" fill="#64748B">Stale positions keep last mark</text>
+
+  <line x1="1042" y1="218" x2="1042" y2="240" stroke="#334155" stroke-width="1.4" marker-end="url(#arr)"/>
+
+  <rect x="946" y="242" width="192" height="74" rx="7" fill="#FFFFFF" stroke="#0D9488" stroke-width="1.3" filter="url(#sh)"/>
+  <text x="1042" y="263" text-anchor="middle" font-size="11.2" font-weight="600" fill="#134E4A">Equity Curve Invariants</text>
+  <text x="1042" y="280" text-anchor="middle" font-size="10" fill="#334155">t = 0 initial cash baseline</text>
+  <text x="1042" y="295" text-anchor="middle" font-size="10" fill="#334155">Per-bar MTM (length N + 2)</text>
+
+  <line x1="1042" y1="316" x2="1042" y2="338" stroke="#334155" stroke-width="1.4" marker-end="url(#arr)"/>
+
+  <rect x="946" y="340" width="192" height="68" rx="7" fill="#CCFBF1" stroke="#0F766E" stroke-width="1.3"/>
+  <text x="1042" y="361" text-anchor="middle" font-size="11.1" font-weight="700" fill="#134E4A">End-of-Run Settlement</text>
+  <text x="1042" y="378" text-anchor="middle" font-size="10" fill="#115E59">Force-close remaining positions</text>
+  <text x="1042" y="393" text-anchor="middle" font-size="10" fill="#115E59">Re-record realized final equity</text>
+
+  <!-- Loopback Arrow (pending_entry from t to t+1) -->
+  <path d="M 772 386 L 772 470 L 172 470 L 172 426" fill="none" stroke="#B45309" stroke-width="1.8" stroke-dasharray="7,4" marker-end="url(#arr-amber)"/>
+  <rect x="370" y="456" width="212" height="26" rx="13" fill="#FFFBEB" stroke="#B45309" stroke-width="1.2"/>
+  <text x="476" y="473" text-anchor="middle" font-size="10.6" font-weight="700" fill="#92400E">Carry pending_entry → Bar t + 1</text>
+
+  <!-- Footer -->
+  <text x="600" y="514" text-anchor="middle" font-size="10.2" fill="#64748B">Warm-up bars (i &lt; trade_start_idx) compute indicators and discard any boundary pending_entry · Pre-extracted NumPy arrays keep hot-loop overhead minimal</text>
+</svg>
