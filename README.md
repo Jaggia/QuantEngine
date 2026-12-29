@@ -6,6 +6,28 @@ signals in a column or implement the strategy interface. Two offline examples
 exercise the same engine as the data-provider runners. QuantEngine is for
 backtesting and research.
 
+## Highlights
+
+- **Entries never fill on the bar that produced the signal.** A signal waits
+  for the next bar's open, and stops and targets are checked in a fixed,
+  conservative order.
+- **Equities and options.** Long and short shares, and long calls and puts
+  with strike and expiry selection, Black-Scholes Greeks and implied
+  volatility.
+- **Explicit costs.** Commissions with order minimums, slippage, stop
+  overshoot, next-minute fill latency and stale-price checks.
+- **Statistical checks.** Monte Carlo trade resampling with a ruin floor,
+  probabilistic and deflated Sharpe ratios, and purged cross-validation.
+- **Tested offline.** 1,809 tests run without network access.
+
+![System architecture](docs/assets/01-system-architecture.svg)
+
+The [engineering case study](docs/engineering-case-study.md) explains the
+design decisions, the
+[order of events inside one bar](docs/assets/02-bar-execution-lifecycle.svg),
+the Monte Carlo method and a synthetic example of how costs and fill latency
+change a result.
+
 ## Run the examples
 
 Use a fresh Python 3.12 environment on Linux. The results catalog uses POSIX
